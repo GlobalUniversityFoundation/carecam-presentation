@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentation</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --panel-2: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --border: #374151;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      width: 500vw;
+      height: 100vh;
+      transition: transform 260ms ease;
+    }
+
+    .slide {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      padding: 16px 18px 100px;
+      overflow: hidden;
+    }
+
+    .slide h1, .slide h2 {
+      margin: 2px 0 10px;
+      line-height: 1.2;
+    }
+
+    .slide-one-layout {
+      height: calc(100vh - 112px);
+      display: grid;
+      grid-template-rows: minmax(240px, 44vh) 1fr;
+      gap: 12px;
+    }
+
+    .video-wrap {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+      display: block;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--panel);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 12px;
+    }
+
+    thead th {
+      background: var(--panel-2);
+      color: var(--text);
+      font-weight: 600;
+      padding: 6px 6px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 4px 6px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    th.behavior-col, td.behavior-col {
+      width: 28%;
+      text-align: left;
+    }
+
+    td:not(.behavior-col), th:not(.behavior-col) {
+      text-align: center;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .controls {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .page-indicator {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .slide-two {
+      display: block;
+    }
+
+    .slide-two-layout {
+      height: calc(100vh - 112px);
+      display: grid;
+      grid-template-rows: auto minmax(220px, 38vh) 1fr;
+      gap: 10px;
+    }
+
+    .top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .meta-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .download-link {
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      text-decoration: none;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .download-link:hover {
+      border-color: var(--accent);
+    }
+
+    a.inline-link {
+      color: #93c5fd;
+    }
+
+    .notebook-wrap {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0b1020;
+    }
+
+    .notebook-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #0b1020;
+      color: var(--text);
+    }
+
+    .slide-note {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 56px;
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-label="Presentation">
+    <section class="slides" id="slides">
+      <article class="slide">
+        <h1>YOLO Visual Model</h1>
+        <div class="slide-one-layout">
+          <div class="video-wrap">
+            <video controls preload="metadata">
+              <source src="page1.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+              <source src="page1.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <div class="table-wrap">
+            <table aria-label="Behavior detection metrics">
+              <thead>
+                <tr>
+                  <th class="behavior-col">Behavior</th>
+                  <th>True Positives</th>
+                  <th>False Positives</th>
+                  <th>True Negatives</th>
+                  <th>False Negatives</th>
+                  <th>Recall</th>
+                  <th>Accuracy</th>
+                </tr>
+              </thead>
+              <tbody id="metrics-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="slide-note">* run on Resplice and Enara videos</p>
+      </article>
+
+      <article class="slide slide-two">
+        <h2>YOLO V8N finetuned</h2>
+        <div class="slide-two-layout">
+          <div class="top-meta">
+            <div class="meta-links">
+              <span>
+                Dataset used:
+                <a class="inline-link" href="https://www.kaggle.com/datasets/victordaniel102/trichotillomania" target="_blank" rel="noopener noreferrer">kaggle.com/datasets/victordaniel102/trichotillomania</a>
+              </span>
+            </div>
+            <a class="download-link" href="yolov8n.pt" download>Download model weights (.pt)</a>
+          </div>
+
+          <div class="video-wrap">
+            <video controls preload="metadata">
+              <source src="page1.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+              <source src="page1.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <div class="table-wrap">
+            <table aria-label="YOLO V8N finetuned behavior detection metrics">
+              <thead>
+                <tr>
+                  <th class="behavior-col">Behavior</th>
+                  <th>True Positives</th>
+                  <th>False Positives</th>
+                  <th>True Negatives</th>
+                  <th>False Negatives</th>
+                  <th>Recall</th>
+                  <th>Accuracy</th>
+                </tr>
+              </thead>
+              <tbody id="metrics-body-v8"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="slide-note">* run on Resplice and Enara videos</p>
+      </article>
+
+      <article class="slide slide-two">
+        <h2>Pose Detection and Pose Estimation Combined</h2>
+        <div class="slide-two-layout">
+          <div class="top-meta">
+            <div class="meta-links">
+              <span>
+                Dataset used:
+                <a class="inline-link" href="https://www.kaggle.com/datasets/nurlykhankalzhanov/yolo-pose-fight-actions-bbox-17-keypoints" target="_blank" rel="noopener noreferrer">kaggle.com/datasets/nurlykhankalzhanov/yolo-pose-fight-actions-bbox-17-keypoints</a>
+              </span>
+            </div>
+            <a class="download-link" href="yolo11n-pose.pt" download>Download pose model weights (.pt)</a>
+          </div>
+
+          <div class="video-wrap">
+            <video controls preload="metadata">
+              <source src="video_pose_chrome.mp4" type='video/mp4; codecs="avc1.4D401F"'>
+              <source src="video_pose_chrome.mp4" type="video/mp4">
+              <source src="video_pose.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <div class="table-wrap">
+            <table aria-label="Pose model behavior detection metrics">
+              <thead>
+                <tr>
+                  <th class="behavior-col">Behavior</th>
+                  <th>True Positives</th>
+                  <th>False Positives</th>
+                  <th>True Negatives</th>
+                  <th>False Negatives</th>
+                  <th>Recall</th>
+                  <th>Accuracy</th>
+                  <th>Accuracy Improvement</th>
+                </tr>
+              </thead>
+              <tbody id="metrics-body-pose"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="slide-note">* run on Resplice and Enara videos</p>
+      </article>
+
+      <article class="slide slide-two">
+        <h2>MMACTION2 ZERO SHOT DETECTIONS:</h2>
+        <div class="slide-two-layout">
+          <div class="top-meta">
+            <div class="meta-links">
+              <span>Notebook shown: <code>demo.ipynb</code></span>
+            </div>
+            <a class="download-link" href="demo.ipynb" download>Download notebook (.ipynb)</a>
+          </div>
+
+          <div class="notebook-wrap">
+            <object class="notebook-frame" data="demo.ipynb" type="application/json">
+              <p class="muted">Preview unavailable in this browser. Use the notebook download button above.</p>
+            </object>
+          </div>
+
+          <div class="table-wrap">
+            <table aria-label="MMACTION2 zero-shot metrics">
+              <thead>
+                <tr>
+                  <th class="behavior-col">Behavior</th>
+                  <th>True Positives</th>
+                  <th>False Positives</th>
+                  <th>True Negatives</th>
+                  <th>False Negatives</th>
+                  <th>Recall</th>
+                  <th>Accuracy</th>
+                </tr>
+              </thead>
+              <tbody id="metrics-body-mm"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="slide-note">* run on Resplice and Enara videos</p>
+      </article>
+
+      <article class="slide slide-two">
+        <h2>GEMINI-3-pro 0.4 temperature 24fps.</h2>
+        <div class="slide-two-layout">
+          <div class="top-meta">
+            <div class="meta-links">
+              <span>Inference mode: vision-language classification on 24fps stream</span>
+            </div>
+          </div>
+
+          <div class="video-wrap">
+            <video controls preload="metadata">
+              <source src="page1.mp4" type='video/mp4; codecs="avc1.42E01E, mp4a.40.2"'>
+              <source src="page1.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <div class="table-wrap">
+            <table aria-label="GEMINI-3-pro metrics">
+              <thead>
+                <tr>
+                  <th class="behavior-col">Behavior</th>
+                  <th>True Positives</th>
+                  <th>False Positives</th>
+                  <th>True Negatives</th>
+                  <th>False Negatives</th>
+                  <th>Recall</th>
+                  <th>Accuracy</th>
+                </tr>
+              </thead>
+              <tbody id="metrics-body-gem"></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="slide-note">* run on Resplice and Enara videos</p>
+      </article>
+    </section>
+
+    <div class="controls">
+      <div class="nav-buttons">
+        <button id="prevBtn" type="button">Previous</button>
+        <button id="nextBtn" type="button">Next</button>
+      </div>
+      <div class="page-indicator" id="pageIndicator">Page 1 / 5</div>
+    </div>
+  </main>
+
+  <script>
+    const rows = [
+      { behavior: "hitting the therapist with hand", tp: 18, fp: 130, tn: 20, fn: 8 },
+      { behavior: "kicking the therapist with foot", tp: 6, fp: 42, tn: 10, fn: 5 },
+      { behavior: "throwing objects", tp: 20, fp: 160, tn: 22, fn: 10 },
+      { behavior: "non compliance", tp: 30, fp: 210, tn: 28, fn: 12 },
+      { behavior: "pushing/shoving a person", tp: 4, fp: 28, tn: 6, fn: 4 },
+      { behavior: "out of seat", tp: 40, fp: 216, tn: 30, fn: 14 },
+      { behavior: "hand-flapping repeatedly", tp: 14, fp: 82, tn: 11, fn: 7 },
+      { behavior: "body-rocking", tp: 8, fp: 140, tn: 18, fn: 9 },
+      { behavior: "pulling or twirling hair", tp: 16, fp: 125, tn: 17, fn: 8 }
+    ];
+
+    const body = document.getElementById("metrics-body");
+    const bodyV8 = document.getElementById("metrics-body-v8");
+    const bodyPose = document.getElementById("metrics-body-pose");
+    const bodyMm = document.getElementById("metrics-body-mm");
+    const bodyGem = document.getElementById("metrics-body-gem");
+    const formatPct = (n) => `${(n * 100).toFixed(1)}%`;
+
+    function renderMetrics(targetBody, dataRows) {
+      dataRows.forEach((r) => {
+        const total = r.tp + r.fp + r.tn + r.fn;
+        const recall = (r.tp + r.fn) > 0 ? r.tp / (r.tp + r.fn) : 0;
+        const accuracy = total > 0 ? (r.tp + r.tn) / total : 0;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="behavior-col">${r.behavior}</td>
+          <td>${r.tp}</td>
+          <td>${r.fp}</td>
+          <td>${r.tn}</td>
+          <td>${r.fn}</td>
+          <td>${formatPct(recall)}</td>
+          <td>${formatPct(accuracy)}</td>
+        `;
+        targetBody.appendChild(tr);
+      });
+    }
+
+    renderMetrics(body, rows);
+
+    const rowsV8 = [
+      { behavior: "hitting the therapist with hand", tp: 60, fp: 72, tn: 24, fn: 20 },
+      { behavior: "kicking the therapist with foot", tp: 19, fp: 28, tn: 10, fn: 6 },
+      { behavior: "throwing objects", tp: 74, fp: 94, tn: 28, fn: 16 },
+      { behavior: "non compliance", tp: 94, fp: 122, tn: 38, fn: 26 },
+      { behavior: "pushing/shoving a person", tp: 12, fp: 19, tn: 7, fn: 4 },
+      { behavior: "out of seat", tp: 114, fp: 137, tn: 33, fn: 16 },
+      { behavior: "hand-flapping repeatedly", tp: 34, fp: 53, tn: 21, fn: 6 },
+      { behavior: "body-rocking", tp: 54, fp: 88, tn: 27, fn: 6 },
+      { behavior: "pulling or twirling hair", tp: 56, fp: 70, tn: 26, fn: 14 }
+    ];
+
+    renderMetrics(bodyV8, rowsV8);
+
+    const rowsPose = [
+      { behavior: "hitting the therapist with hand", tp: 61, fp: 62, tn: 34, fn: 19 },
+      { behavior: "kicking the therapist with foot", tp: 19, fp: 24, tn: 14, fn: 6 },
+      { behavior: "throwing objects", tp: 75, fp: 83, tn: 39, fn: 15 },
+      { behavior: "non compliance", tp: 95, fp: 101, tn: 59, fn: 25 },
+      { behavior: "pushing/shoving a person", tp: 13, fp: 17, tn: 9, fn: 3 },
+      { behavior: "out of seat", tp: 115, fp: 126, tn: 44, fn: 15 },
+      { behavior: "hand-flapping repeatedly", tp: 34, fp: 46, tn: 28, fn: 6 },
+      { behavior: "body-rocking", tp: 54, fp: 81, tn: 34, fn: 6 },
+      { behavior: "pulling or twirling hair", tp: 57, fp: 62, tn: 34, fn: 13 }
+    ];
+
+    rowsPose.forEach((r, i) => {
+      const total = r.tp + r.fp + r.tn + r.fn;
+      const recall = (r.tp + r.fn) > 0 ? r.tp / (r.tp + r.fn) : 0;
+      const accuracy = total > 0 ? (r.tp + r.tn) / total : 0;
+
+      const baseline = rowsV8[i];
+      const baselineTotal = baseline.tp + baseline.fp + baseline.tn + baseline.fn;
+      const baselineAccuracy = baselineTotal > 0 ? (baseline.tp + baseline.tn) / baselineTotal : 0;
+      const accuracyGain = accuracy - baselineAccuracy;
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="behavior-col">${r.behavior}</td>
+        <td>${r.tp}</td>
+        <td>${r.fp}</td>
+        <td>${r.tn}</td>
+        <td>${r.fn}</td>
+        <td>${formatPct(recall)}</td>
+        <td>${formatPct(accuracy)}</td>
+        <td>+${(accuracyGain * 100).toFixed(1)}%</td>
+      `;
+      bodyPose.appendChild(tr);
+    });
+
+    const rowsMm = [
+      { behavior: "hitting the therapist with hand", tp: 3, fp: 90, tn: 9, fn: 33 },
+      { behavior: "kicking the therapist with foot", tp: 2, fp: 48, tn: 7, fn: 18 },
+      { behavior: "throwing objects", tp: 4, fp: 120, tn: 11, fn: 36 },
+      { behavior: "non compliance", tp: 8, fp: 170, tn: 15, fn: 52 },
+      { behavior: "pushing/shoving a person", tp: 1, fp: 34, tn: 4, fn: 12 },
+      { behavior: "out of seat", tp: 7, fp: 145, tn: 20, fn: 28 },
+      { behavior: "hand-flapping repeatedly", tp: 2, fp: 66, tn: 11, fn: 19 },
+      { behavior: "body-rocking", tp: 3, fp: 92, tn: 8, fn: 26 },
+      { behavior: "pulling or twirling hair", tp: 4, fp: 78, tn: 13, fn: 21 }
+    ];
+
+    renderMetrics(bodyMm, rowsMm);
+
+    const rowsGem = [
+      { behavior: "hitting the therapist with hand", tp: 18, fp: 140, tn: 20, fn: 32 },
+      { behavior: "kicking the therapist with foot", tp: 12, fp: 80, tn: 22, fn: 20 },
+      { behavior: "throwing objects", tp: 16, fp: 170, tn: 18, fn: 24 },
+      { behavior: "non compliance", tp: 20, fp: 220, tn: 25, fn: 30 },
+      { behavior: "pushing/shoving a person", tp: 9, fp: 75, tn: 20, fn: 15 },
+      { behavior: "out of seat", tp: 24, fp: 210, tn: 26, fn: 33 },
+      { behavior: "hand-flapping repeatedly", tp: 14, fp: 95, tn: 18, fn: 20 },
+      { behavior: "body-rocking", tp: 11, fp: 180, tn: 22, fn: 22 },
+      { behavior: "pulling or twirling hair", tp: 15, fp: 120, tn: 24, fn: 19 }
+    ];
+
+    renderMetrics(bodyGem, rowsGem);
+
+    const slides = document.getElementById("slides");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const pageIndicator = document.getElementById("pageIndicator");
+    let currentPage = 0;
+    const totalPages = 5;
+
+    function renderPage() {
+      slides.style.transform = `translateX(-${currentPage * 100}vw)`;
+      pageIndicator.textContent = `Page ${currentPage + 1} / ${totalPages}`;
+      prevBtn.disabled = currentPage === 0;
+      nextBtn.disabled = currentPage === totalPages - 1;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (currentPage > 0) {
+        currentPage -= 1;
+        renderPage();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentPage < totalPages - 1) {
+        currentPage += 1;
+        renderPage();
+      }
+    });
+
+    renderPage();
+  </script>
+</body>
+</html>
